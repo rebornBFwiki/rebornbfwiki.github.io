@@ -1,4 +1,14 @@
-# Traduction anglaise : « texte français§§texte anglais », une entrée par ligne, appliquées dans l'ordre.
+<a href="#invocations">Invocations</a>§§<a href="#invocations">Summons</a>
+aria-label="Navigation rapide"§§aria-label="Quick navigation"
+aria-label="Chargement des données du jeu…"§§aria-label="Loading game data…"
+<span>Accueil</span>§§<span>Home</span>
+<span>Unités</span>§§<span>Units</span>
+<span>Équipe</span>§§<span>Team</span>
+<span>Plus</span>§§<span>More</span>
+<a href="#defis">Défis</a>§§<a href="#defis">Challenges</a>
+<a href="#spheres">Sphères</a>§§<a href="#spheres">Spheres</a>
+<a href="#objets">Objets</a>§§<a href="#objets">Items</a>
+<a href="#merite">Boutiques</a>§§<a href="#merite">Shops</a>
 const COLL_TABS = [["resume", "Résumé"], ["booster", "À booster"], ["equipes", "Équipes"], ["unites", "Mes unités"], ["manque", "Il me manque"], ["inventaire", "Sphères et objets"]];§§const COLL_TABS = [["resume", "Summary"], ["booster", "To boost"], ["equipes", "Teams"], ["unites", "My units"], ["manque", "Missing"], ["inventaire", "Spheres and items"]];
 "Aucune unité reconnue dans ce texte."§§"No unit recognised in this text."
 `Collection importée : ${c.entries.length} lignes d'unités.`§§`Collection imported: ${c.entries.length} unit lines.`
@@ -36,7 +46,6 @@ Installe le script <strong>bfr-collection.user.js</strong> (version 2.3 ou plus)
 Tes unités classées A ou S par le wiki, avec ce qu'il reste à faire sur ton exemplaire le plus avancé. Le BB et le SBB montent en fusionnant un doublon du même personnage (à coup sûr) ou des Burst Frogs ; il faut les deux au niveau 10, sur une Omni niveau 150, pour ouvrir les Enhancements (SP). Tes lutins en stock : §§Your units rated A or S by the wiki, with what is left to do on your most advanced copy. BB and SBB go up by fusing a duplicate of the same character (guaranteed) or Burst Frogs; both must be at level 10, on a level-150 Omni, to open Enhancements (SP). Your imps in stock: 
 <span class="have">Prêtes pour les Enhancements :</span>§§<span class="have">Ready for Enhancements:</span>
 <th>Unité</th><th>Reste à faire</th>§§<th>Unit</th><th>Left to do</th>
-`Tout est au max`§§`Everything maxed`
 <span class="have small">Tout est au max</span>§§<span class="have small">Everything maxed</span>
 Tes unités A et S sont toutes au maximum.§§Your A and S units are all maxed.
 `Évoluer jusqu'à ${RAR(max.rarity)}`§§`Evolve to ${RAR(max.rarity)}`
@@ -67,7 +76,6 @@ Une préférence, pas une obligation : choisis selon ce qui manque à ton équip
 "Guardian donne le plus de DÉF : utile s'il doit encaisser les coups à la place des autres."§§"Guardian gives the most DEF: useful if it has to take hits for the others."
 "Lord ne sacrifie aucune stat : un choix sûr si tu hésites ou si l'unité fait un peu de tout."§§"Lord sacrifices no stat: a safe choice if you are unsure or if the unit does a bit of everything."
 s.mitig >= 0.8 && "sa réduction de dégâts", s.bc >= 0.8 && "le remplissage des BB", s.buff >= 0.8 && "ses boosts d'équipe", s.status >= 0.8 && "sa protection contre les altérations", s.inflict >= 0.8 && "les altérations qu'il inflige"§§s.mitig >= 0.8 && "its damage reduction", s.bc >= 0.8 && "BB filling", s.buff >= 0.8 && "its party buffs", s.status >= 0.8 && "its ailment protection", s.inflict >= 0.8 && "the ailments it inflicts"
-Mes unités (${ownedHeroes.length} unités, ${fmt(ownedHeroes.reduce((a, u) => a + ownedCount(u.id), 0))} exemplaires)§§My units (${ownedHeroes.length} units, ${fmt(ownedHeroes.reduce((a, u) => a + ownedCount(u.id), 0))} copies)
 Une carte par forme que tu possèdes, avec le nombre d'exemplaires, leur type et leur niveau.§§One card per form you own, with the number of copies, their type and their level.
 `niv. ${e.level}`§§`lv. ${e.level}`
 "2 emplacements" : null§§"2 slots" : null
@@ -87,23 +95,11 @@ aria-label="Classement"§§aria-label="Ranking"
  combats joués avec elle<§§ battles played with it<
 `Moyenne ${x.c.t.average.toFixed(2)} · ${x.c.t.votes} votes · ${fmt(x.c.battles)} combats`§§`Average ${x.c.t.average.toFixed(2)} · ${x.c.t.votes} votes · ${fmt(x.c.battles)} battles`
 .toFixed(1).replace(".", ",")}/5§§.toFixed(1)}/5
-"Mode classé ouvert 5 jours à chaque mise à jour (2 jours après sa sortie, à 00:00 UTC). 3 Orbes de chasseur par jour, 15 par saison, cumulables jusqu'à la fin. Quatre quêtes en chaîne : Entrée, Milieu, Fin, puis Terminus. Pas de continue, pas d'objets personnels (tu choisis un lot d'objets fourni), 20 minutes par course, Auto désactivé au départ."§§"Ranked mode open for 5 days with each release (2 days after it goes live, at 00:00 UTC). 3 Hunter Orbs a day, 15 a season, carried over until the end. Four chained quests: Entrance, Middle, End, then Terminus. No continues, no personal items (you pick a provided item set), 20 minutes per run, Auto off at the start."
-"Le score récompense les étincelles, les coups sur un élément faible, plusieurs ennemis tués au même tour, les kills au BB et les victoires rapides (surtout au tour 1) : privilégie des BB/SBB de zone à beaucoup de coups, des boosts d'étincelle et d'élément."§§"The score rewards sparks, hits on a weak element, several enemies killed on the same turn, BB kills and quick wins (especially on turn 1): favour AoE BB/SBB with many hits, spark and element buffs."
-"Les vagues avec beaucoup d'ennemis rapportent le plus : répartis tes attaques pour faire des étincelles sur tous, et achève-les au même tour."§§"Waves with many enemies pay the most: spread your attacks to spark on all of them, and finish them on the same turn."
-"Un combat sans objet et une course sans aucune unité tombée donnent des bonus : une équipe solide rapporte plus qu'une équipe fragile qui frappe fort."§§"A battle with no items and a run with nobody defeated give bonuses: a sturdy team scores more than a fragile one that hits hard."
-"Une course perdue garde les points déjà gagnés. Ne recharge jamais la page en pleine course, et ne lance aucun autre combat (sauf l'Arène) : la course s'arrête et l'orbe est perdu."§§"A lost run keeps the points already earned. Never reload mid-run, and start no other battle (except the Arena): the run stops and the orb is spent."
-"Les récompenses arrivent dans la boîte de cadeaux et expirent au bout de 5 jours. Le rang de chasseur est plafonné à 30 pour l'instant."§§"Rewards arrive in the Present Box and expire after 5 days. Hunter Rank is capped at 30 for now."
-"Les boss volent les jauges de BB et retirent les buffs : garde un soutien BB et une immunité aux altérations."§§"Bosses drain BB gauges and remove buffs: keep a BB support and ailment immunity."
-"Sa valeur vient des boosts de son SBB, relancés chaque tour : il doit surtout survivre. Anima lui donne des PV ; ses dégâts comptent moins."§§"Its value comes from its SBB buffs, recast every turn: above all it must survive. Anima gives it HP; its damage matters less."
-"Il affaiblit l'ennemi tout en frappant fort : Breaker augmente ses dégâts."§§"It weakens the enemy while hitting hard: Breaker raises its damage."
-"Il affaiblit l'ennemi (altérations, baisses de stats) : ses effets comptent plus que ses dégâts, donc on le rend plus solide."§§"It weakens the enemy (ailments, stat downs): its effects matter more than its damage, so we make it sturdier."
-"Il frappe, mais apporte aussi du soutien à l'équipe : mieux vaut qu'il survive."§§"It hits, but also supports the party: better keep it alive."
 <strong>Guide du combat : déroulé et plan de bataille</strong>§§<strong>Battle guide: sequence and battle plan</strong>
 "Préparer une équipe avec mes unités"§§"Build a team with my units"
 >Chargement…</div>§§>Loading…</div>
 # Les phrases longues d'abord ; en-2-words.tsv traite ensuite les mots isolés.
-<div class="empty">Chargement des données du jeu…</div>§§<div class="empty">Loading game data…</div>
-Reborn Wiki est un wiki de fan non officiel, <a href="https://github.com/rebornBFwiki/rebornbfwiki.github.io">code source sur GitHub</a>. Données du jeu <a href="https://rebornbf.com">Brave Frontier: Reborn</a> (rebornbf.com) via sa Data API officielle, version du 26 novembre 2026 (Release 9). Images tirées des packs officiels. Site non commercial, affilié ni à Alim, ni à gumi, ni à l'équipe de Reborn. <strong>Brave Frontier © Alim/gumi</strong>§§Reborn Wiki is an unofficial fan wiki, <a href="https://github.com/rebornBFwiki/rebornbfwiki.github.io">source code on GitHub</a>. Game data from <a href="https://rebornbf.com">Brave Frontier: Reborn</a> (rebornbf.com) through its official Data API, November 26, 2026 version (Release 9). Images from the official art packs. Non-commercial site, not affiliated with Alim, gumi or the Reborn team. <strong>Brave Frontier © Alim/gumi</strong>
+Reborn Wiki est un wiki de fan non officiel, <a href="https://github.com/rebornBFwiki/rebornbfwiki.github.io">code source sur GitHub</a>. Données du jeu <a href="https://rebornbf.com">Brave Frontier: Reborn</a> (rebornbf.com) via sa Data API officielle, version du 22 décembre 2026 (Release 11). Images tirées des packs officiels. Site non commercial, affilié ni à Alim, ni à gumi, ni à l'équipe de Reborn. <strong>Brave Frontier © Alim/gumi</strong>§§Reborn Wiki is an unofficial fan wiki, <a href="https://github.com/rebornBFwiki/rebornbfwiki.github.io">source code on GitHub</a>. Game data from <a href="https://rebornbf.com">Brave Frontier: Reborn</a> (rebornbf.com) through its official Data API, December 22, 2026 version (Release 11). Images from the official art packs. Non-commercial site, not affiliated with Alim, gumi or the Reborn team. <strong>Brave Frontier © Alim/gumi</strong>
 const EL_FR = { fire: "Feu", water: "Eau", earth: "Terre", thunder: "Foudre", light: "Lumière", dark: "Ténèbres" };§§const EL_FR = { fire: "Fire", water: "Water", earth: "Earth", thunder: "Thunder", light: "Light", dark: "Dark" };
 const STAT_FR = { hp: "PV", atk: "ATQ", def: "DÉF", rec: "REC" };§§const STAT_FR = { hp: "HP", atk: "ATK", def: "DEF", rec: "REC" };
 const AIL_FR = { poison: "Poison", weak: "Faiblesse", sick: "Maladie", injury: "Blessure", curse: "Malédiction", paralysis: "Paralysie" };§§const AIL_FR = { poison: "Poison", weak: "Weak", sick: "Sick", injury: "Injury", curse: "Curse", paralysis: "Paralysis" };
@@ -202,15 +198,6 @@ return `Inflige ${AIL_FR[a] || a} (${v}% de chance)${tail({ ...e, chance: 0 })}`
 `Avec une sphère équipée :`§§`With a sphere equipped:`
 `Avec ce type de sphère équipé :`§§`With this sphere type equipped:`
 `Ajoute à ses BB :`§§`Adds to its BBs:`
-"Ses BB convertissent la DÉF en ATQ : chaque point de DÉF gagné rend toute l'équipe plus forte."§§"Its BBs convert DEF into ATK: every DEF point gained makes the whole party stronger."
-"Ses BB convertissent les PV en ATQ : le gros bonus de PV d'Anima profite à toute l'équipe."§§"Its BBs convert HP into ATK: Anima's big HP bonus benefits the whole party."
-"Ses BB convertissent la REC en ATQ : Oracle augmente directement ce bonus."§§"Its BBs convert REC into ATK: Oracle raises that bonus directly."
-"C'est un soigneur : ses soins montent avec la REC, et Oracle donne +2 à +4 REC par niveau. Si tu manques de PV en défis, Anima reste un bon choix."§§"It is a healer: its heals scale with REC, and Oracle gives +2 to +4 REC per level. If you lack HP in challenges, Anima is still a good choice."
-"C'est un défenseur : s'il tombe, la réduction de dégâts disparaît. Anima donne +5 à +10 PV par niveau."§§"It is a defender: if it falls, the damage reduction is gone. Anima gives +5 to +10 HP per level."
-"Il remplit les jauges de BB de l'équipe : il doit rester en vie, d'où les PV d'Anima."§§"It fills the party's BB gauges: it has to stay alive, hence Anima's HP."
-"Il protège des altérations : sa survie compte plus que ses dégâts."§§"It protects against status ailments: its survival matters more than its damage."
-"Il booste l'équipe mais frappe aussi très fort : Breaker augmente ses propres dégâts."§§"It buffs the party but also hits very hard: Breaker raises its own damage."
-"C'est un attaquant : son BB et son SBB frappent fort. Breaker augmente son ATQ, au prix d'un peu de DÉF."§§"It is an attacker: its BB and SBB hit hard. Breaker raises its ATK at the cost of some DEF."
 "Augmente ses dégâts : ATQ, étincelles, critiques ou faiblesse élémentaire."§§"Raises its damage: ATK, Sparks, criticals or elemental weakness."
 "Ses boosts durent plusieurs tours : une sphère qui le rend solide et fait tomber plus de cristaux BC aide toute l'équipe."§§"Its buffs last several turns: a sphere that makes it sturdy and drops more BC helps the whole party."
 "Augmente ses dégâts et ses chances d'infliger des altérations."§§"Raises its damage and its chance to inflict ailments."
@@ -246,14 +233,10 @@ title="Dans ta collection"§§title="In your collection"
 title="${p} % de la meilleure unité"§§title="${p}% of the best unit"
 Barres : niveau max, comparé à la meilleure unité jouable du jeu.§§Bars: max level, compared with the best playable unit in the game.
 `<a href="#collection">Importe ta collection</a>`§§`<a href="#collection">Import your collection</a>`
-`Oui : ${§§`Yes: ${
-`, ${ownedCount(u.id)} exemplaires`§§`, ${ownedCount(u.id)} copies`
 `Pas encore. ${esc(firstSource)}`§§`Not yet. ${esc(firstSource)}`
 "Source inconnue"§§"Unknown source"
 .join(" et ") : "Matériau de fusion ou d'évolution"§§.join(" and ") : "Fusion or evolution material"
 voir la tier list§§see the tier list
-<div class="k">Type conseillé</div>§§<div class="k">Recommended type</div>
-<div class="k">Duo de sphères</div>§§<div class="k">Sphere pair</div>
 <div class="k">Fort contre</div>§§<div class="k">Strong against</div>
 <div class="k">Dans ma collection</div>§§<div class="k">In my collection</div>
 <div class="k">Rôle</div>§§<div class="k">Role</div>
@@ -265,7 +248,6 @@ Cette unité n'existe pas dans les données du jeu.§§This unit does not exist 
 Forme finale : pas d'évolution.§§Final form: no evolution.
 · Coût ${f.cost ?? "?"} · Niv. max ${f.maxLevel} · 2 emplacements de sphère§§· Cost ${f.cost ?? "?"} · Max level ${f.maxLevel} · 2 sphere slots
 aria-label="Formes"§§aria-label="Forms"
-<h3>Type conseillé : ${TYPE_FR[rec.type]}</h3>§§<h3>Recommended type: ${TYPE_FR[rec.type]}</h3>
 <th>Type au niv. ${f.maxLevel}</th>§§<th>Type at level ${f.maxLevel}</th>
 Gains moyens par niveau, sans imps ni sphères. Le type se change avec une Type Frog, sauf vers Rex.§§Average gains per level, without imps or spheres. A Type Frog changes the type, except into Rex.
 <h3>Statistiques</h3>§§<h3>Stats</h3>
@@ -278,7 +260,6 @@ Gains moyens par niveau, sans imps ni sphères. Le type se change avec une Type 
 <h3>Compétences</h3>§§<h3>Skills</h3>
 Aucune compétence.§§No skills.
 <h3>Sphères conseillées</h3>§§<h3>Recommended spheres</h3>
-`Duo · sphère ${k + 1}` : "Alternative"§§`Pair · sphere ${k + 1}` : "Alternative"
 2 emplacements : le premier est ouvert, le second se débloque sur chaque unité. Le jeu refuse deux sphères Status Boost (dont les sphères « toutes stats ») sur la même unité ; le duo conseillé respecte cette règle.§§2 slots: the first is open, the second unlocks on each unit. The game refuses two Status Boost spheres (including all-stat spheres) on the same unit; the recommended pair follows that rule.
 <h3>Éléments</h3>§§<h3>Elements</h3>
 <p>Fait <strong class="up">×1,5</strong> de dégâts contre :§§<p>Deals <strong class="up">×1.5</strong> damage to:
@@ -293,7 +274,6 @@ Aucune source connue dans les données du jeu.§§No known source in the game da
 <h2 class="section-title">Types d'unité</h2>§§<h2 class="section-title">Unit types</h2>
 Chaque unité a un type. À chaque niveau, il ajoute ou retire des points de statistiques. Au niveau 150, un Breaker peut donc avoir jusqu'à environ +450 ATQ et −450 DÉF par rapport à un Lord.§§Every unit has a type. Each level, it adds or removes stat points. At level 150, a Breaker can have up to about +450 ATK and −450 DEF compared with a Lord.
 par niveau : <strong>§§per level: <strong>
-`Conseillé pour ${counts[t]} unité${counts[t] > 1 ? "s" : ""} du wiki.`§§`Recommended for ${counts[t]} unit${counts[t] > 1 ? "s" : ""} in the wiki.`
 <h3>Comment le wiki choisit le type</h3>§§<h3>How the wiki picks the type</h3>
 <li>Une unité qui convertit la DÉF en ATQ prend <strong>Guardian</strong>, les PV en ATQ <strong>Anima</strong>, la REC en ATQ <strong>Oracle</strong>.</li>§§<li>A unit that converts DEF into ATK takes <strong>Guardian</strong>, HP into ATK <strong>Anima</strong>, REC into ATK <strong>Oracle</strong>.</li>
 <li>Un soigneur prend <strong>Oracle</strong> : ses soins augmentent avec la REC.</li>§§<li>A healer takes <strong>Oracle</strong>: its heals grow with REC.</li>
@@ -320,7 +300,6 @@ L'équipe couvre tous les rôles essentiels.§§The party covers every key role.
 "Pas de compétence de leader"§§"No Leader Skill"
 <span class="muted">Aucune unité</span>§§<span class="muted">No unit</span>
 Vider l'équipe§§Clear the party
-`Sphère ${k + 1}${k === 1 ? " (emplacement à débloquer)" : ""}`§§`Sphere ${k + 1}${k === 1 ? " (slot to unlock)" : ""}`
 <option value="">Aucune</option>§§<option value="">None</option>
 (équipée)</option>§§(equipped)</option>
 <optgroup label="Conseillées">§§<optgroup label="Recommended">
@@ -328,10 +307,8 @@ Vider l'équipe§§Clear the party
 + Choisir une unité§§+ Pick a unit
 Le jeu refuse deux sphères Status Boost sur la même unité : seule la première compte dans les stats.§§The game refuses two Status Boost spheres on the same unit: only the first counts in the stats.
 >Forme</label>§§>Form</label>
-<strong>Conseil : ${TYPE_FR[rec.type]}</strong>§§<strong>Advice: ${TYPE_FR[rec.type]}</strong>
 Type de ton unité§§Your unit's type
 >Comme conseillé (${TYPE_FR[rec.type]})<§§>As recommended (${TYPE_FR[rec.type]})<
-`Une Type Frog vers ${TYPE_FR[rec.type]} conviendrait mieux§§`A Type Frog into ${TYPE_FR[rec.type]} would suit it better
 Niv. ${x.f.maxLevel}, type seul : PV ${fmt(s.hp)} · ATQ ${fmt(s.atk)} · DÉF ${fmt(s.def)} · REC ${fmt(s.rec)}§§Level ${x.f.maxLevel}, type only: HP ${fmt(s.hp)} · ATK ${fmt(s.atk)} · DEF ${fmt(s.def)} · REC ${fmt(s.rec)}
 <strong>En combat</strong> (leaders, sphères, compétence extra) :<br>PV ${fmt(fin.hp)}${bonus("hp")} · ATQ ${fmt(fin.atk)}${bonus("atk")}<br>DÉF ${fmt(fin.def)}${bonus("def")} · REC§§<strong>In battle</strong> (leaders, spheres, Extra Skill):<br>HP ${fmt(fin.hp)}${bonus("hp")} · ATK ${fmt(fin.atk)}${bonus("atk")}<br>DEF ${fmt(fin.def)}${bonus("def")} · REC
 >Changer</button>§§>Change</button>
@@ -343,12 +320,10 @@ placeholder="Rechercher" aria-label="Rechercher une unité"§§placeholder="Sear
 Seulement mes unités§§Only my units
 `<div class="empty">Aucune unité.</div>`§§`<div class="empty">No unit.</div>`
 name: "Histoire",§§name: "Story",
-"Les huit terres de Grand Gaia, de Mistral à Cordelica. Coûte de l'énergie, les continues sont permis."§§"The eight lands of Grand Gaia, from Mistral to Cordelica. Costs energy; continues are allowed."
 "Aligne des unités qui dominent l'élément des boss de la zone : ×1,5 de dégâts pour toi, ×0,5 pour eux."§§"Field units strong against the zone's boss element: ×1.5 damage for you, ×0.5 for them."
 "Monte une équipe équilibrée : deux attaquants, un soigneur, un défenseur et un soutien BB."§§"Build a balanced party: two attackers, a healer, a defender and a BB support."
 "Capture les unités de chaque zone : elles servent souvent de matériaux d'évolution."§§"Capture the units of each zone: they are often evolution materials."
 name: "Donjons de farm",§§name: "Farming dungeons",
-"Rassemblement des âmes, Renforcement, Ruines et Jardin de la parade. Certaines parades sont limitées à 5 tours par jour."§§"Gathering of Souls, Enhancement, the Ruins and Parade Garden. Some parades are limited to 5 runs a day."
 "Toujours le niveau 3 : c'est le plus rentable en Zel comme en Karma."§§"Always level 3: it pays best for both Zel and Karma."
 "Contre les métaux et les joyaux, très résistants, privilégie les unités qui ignorent la DÉF et frappent souvent."§§"Against metal and jewel units, which are very tough, favour units that ignore DEF and hit often."
 "Revends les unités Jewel capturées : jusqu'à 300 000 Zel le Golden God."§§"Sell the Jewel units you capture: up to 300,000 Zel for a Golden God."
@@ -364,12 +339,8 @@ name: "Vortex élémentaires",§§name: "Elemental vortex",
 "Avec 2 objets seulement, choisis des soins de groupe et un remède aux altérations."§§"With only 2 items, pick party heals and an ailment cure."
 "Une unité Anima ou Guardian en défenseur évite les morts sur les gros coups."§§"An Anima or Guardian defender prevents deaths on big hits."
 name: "Épreuves",§§name: "Trials",
-"Épreuve des dieux, Épreuves de test et La tromperie de Leon : peu de combats, des boss très résistants."§§"Trial of the Gods, the Test Trials and Leon's Deception: few battles, very tough bosses."
 "Peu de vagues mais beaucoup de PV : ce sont les SBB lancés à chaque tour et les étincelles qui font les dégâts. L'UBB, rare, sert à finir une phase."§§"Few waves but lots of HP: SBBs cast every turn and sparks do the damage. The UBB is rare: use it to finish a phase."
 "Regarde les altérations du boss avant de partir et équipe une sphère d'immunité si personne ne la donne."§§"Check the boss's ailments before you go, and equip an immunity sphere if nobody provides it."
-"Saison 6 de l'Uncharted Frontier : quatre étapes, sans continue."§§"Uncharted Frontier season 6: four stages, no continues."
-"Toutes les altérations sont présentes : l'immunité est indispensable."§§"Every ailment shows up: immunity is essential."
-"Les boss volent les jauges de BB et retirent les buffs : garde des soutiens BB et relance tes buffs."§§"Bosses drain BB gauges and remove buffs: bring BB support and reapply your buffs."
 "Vide vos jauges de BB : garde des soutiens BB et des sphères de remplissage."§§"Drains your BB gauges: bring BB support and BB-fill spheres."
 "Retire vos buffs : relance mitigation et boosts juste après."§§"Removes your buffs: reapply mitigation and buffs right after."
 "Attaques en pourcentage de PV : la DÉF ne protège pas, prévois des soins et un Ange gardien."§§"Percentage-of-HP attacks: DEF does not help, bring healing and an Angel Idol."
@@ -402,46 +373,27 @@ La note de difficulté combine les PV totaux, l'attaque maximale des ennemis, le
 Aucune quête ne correspond.§§No quest matches.
 <h2 class="section-title">Modes de jeu</h2>§§<h2 class="section-title">Game modes</h2>
 Les règles de chaque mode, tirées des données du jeu, et les conseils pour s'y préparer. Chaque carte montre les trois quêtes les plus dures du mode.§§Each mode's rules, taken from the game data, and tips to prepare. Each card lists the mode's three hardest quests.
-`${list.length} quête${list.length > 1 ? "s" : ""}${noCont ? ` · ${noCont} sans continue` : ""}`§§`${list.length} quest${list.length > 1 ? "s" : ""}${noCont ? ` · ${noCont} without continues` : ""}`
 Les plus dures :§§Hardest:
-Voir les défis de ce mode§§See this mode's challenges
-<h3>Arène</h3>§§<h3>Arena</h3>
-Les combats d'arène sont joués par l'IA : chaque unité a son propre comportement d'arène dans les données du jeu.§§Arena battles are played by the AI: each unit has its own arena behaviour in the game data.
-Privilégie les attaques de zone et les unités qui remplissent vite les jauges de BB : l'IA lance les BB dès qu'ils sont prêts.§§Favour AoE attacks and units that fill BB gauges quickly: the AI casts BBs as soon as they are ready.
-Une compétence de leader qui monte les PV et l'ATQ de toute l'équipe aide plus qu'un effet sous condition.§§A Leader Skill that boosts the whole party's HP and ATK helps more than a conditional effect.
-Les règles détaillées de l'arène ne sont pas dans les fichiers lus : ces conseils restent généraux.§§The detailed arena rules are not in the files we read: this advice stays general.
 "Ce texte ne vient pas du script d'export : il doit commencer par BFRCODEX2."§§"This text does not come from the export script: it must start with BFRCODEX2."
-"Mettre à jour ma collection" : "Importer ma collection"§§"Update my collection" : "Import my collection"
 <li>Installe le script <strong>bfr-collection.user.js</strong> (version 2.3 ou plus) dans Tampermonkey, comme la macro.</li>§§<li>Install the <strong>bfr-collection.user.js</strong> script (version 2.3 or later) in Tampermonkey (<a href="https://github.com/rebornBFwiki/rebornbfwiki.github.io/tree/main/tools">download it here</a>).</li>
-<li>Dans le jeu, ouvre <strong>Unité › Voir les unités</strong>, puis clique sur <strong>Copier mon compte pour Reborn Wiki</strong> en bas à droite. Le script lit tes unités, tes sphères et tes objets, sans rien modifier.</li>§§<li>In the game, open <strong>Unit › View Units</strong>, then click <strong>Copy my account for Reborn Wiki</strong> at the bottom right. The script reads your units, spheres and items without changing anything.</li>
-<li>Colle le texte ici, puis clique sur Importer.</li>§§<li>Paste the text here, then click Import.</li>
-Texte copié depuis le jeu§§Text copied from the game
->Importer</button>§§>Import</button>
 Effacer ma collection§§Clear my collection
 La collection reste dans ton navigateur : elle n'est envoyée nulle part.§§Your collection stays in your browser: it is not sent anywhere.
 Importe ton compte pour voir ton taux de collection, les unités qui te manquent et celles prêtes à évoluer, tes sphères et tes objets, les sphères que tu peux forger, et des équipes proposées avec tes unités.§§Import your account to see your collection rate, the units you are missing and those ready to evolve, your spheres and items, the spheres you can forge, and teams suggested from your units.
 `Importée le ${new Date(COLL.date).toLocaleString("fr-FR")}.§§`Imported on ${new Date(COLL.date).toLocaleString("en-US")}.
-`${COLL.unknown.length} nom${COLL.unknown.length > 1 ? "s" : ""} non reconnu${COLL.unknown.length > 1 ? "s" : ""} :§§`${COLL.unknown.length} unrecognised name${COLL.unknown.length > 1 ? "s" : ""}:
 unités jouables possédées (${pctOf(ownedHeroes.length, heroes.length)} %)§§playable units owned (${pctOf(ownedHeroes.length, heroes.length)}%)
 <span>unités en forme Omni</span>§§<span>units in Omni form</span>
-<span>formes différentes possédées</span>§§<span>different forms owned</span>
 <span>évolutions prêtes</span>§§<span>evolutions ready</span>
 <h3>Par élément</h3>§§<h3>By element</h3>
 <h3>Prêtes à évoluer</h3>§§<h3>Ready to evolve</h3>
 Aucune évolution n'a tous ses matériaux pour l'instant.§§No evolution has all its materials yet.
 <h3>Presque prêtes</h3>§§<h3>Almost ready</h3>
 Rien à signaler.§§Nothing to report.
->Mes unités (${ownedHeroes.length})<§§>My units (${ownedHeroes.length})<
->Il te manque (${missingHeroes.length})<§§>Missing (${missingHeroes.length})<
 "Aucune unité reconnue dans ce texte."§§"No recognised unit in this text."
 "Import impossible."§§"Import failed."
-Classement calculé par le wiki pour les ${T.rows.length} unités jouables, à leur meilleure forme. La tier list votée par les joueurs existe sur le site du jeu, mais aucune unité n'y a encore les 15 votes nécessaires :§§Ranking computed by the wiki for the ${T.rows.length} playable units, at their best form. The player-voted tier list exists on the game's site, but no unit has the 15 votes it needs yet:
-voir la tier list de la communauté§§see the community tier list
 aria-label="Rôle"><option value="">Tous les rôles</option>§§aria-label="Role"><option value="">All roles</option>
 <h3>Comment la note est calculée</h3>§§<h3>How the score is computed</h3>
 <li>35 % statistiques au niveau max (ATQ, PV, REC, DÉF).</li><li>25 % utilité : soins, réduction des dégâts, remplissage des BB, immunités et boosts d'équipe.</li><li>20 % compétence de leader.</li><li>20 % puissance du BB et du SBB (l'UBB compte très peu : il est rare).</li><li>Petit bonus pour les formes Omni et 7★.</li>§§<li>35% stats at max level (ATK, HP, REC, DEF).</li><li>25% utility: healing, damage reduction, BB fill, immunities and party buffs.</li><li>20% Leader Skill.</li><li>20% BB and SBB power (the UBB barely counts: it is rare).</li><li>Small bonus for Omni and 7★ forms.</li>
 S = 10 % les mieux notées, A = 25 % suivantes, B = 35 %, C = le reste. Survole une unité pour voir sa note. Une ✓ verte signale une unité de ta collection.§§S = top 10%, A = next 25%, B = 35%, C = the rest. Hover a unit to see its score. A green ✓ marks a unit from your collection.
-title="Note ${Math.round(x.score * 100)} · stats ${Math.round(x.parts.stat * 100)} · utilité ${Math.round(x.parts.util * 100)}§§title="Score ${Math.round(x.score * 100)} · stats ${Math.round(x.parts.stat * 100)} · utility ${Math.round(x.parts.util * 100)}
 `<span class="muted small" style="padding:14px">Aucune unité.</span>`§§`<span class="muted small" style="padding:14px">No unit.</span>`
 ["BB, SBB, UBB", "Brave Burst : l'attaque spéciale d'une unité. SBB est sa version améliorée, UBB l'ultime."]§§["BB, SBB, UBB", "Brave Burst: a unit's special attack. SBB is its upgraded version, UBB the ultimate one."]
 ["BC", "Brave Crystals, les cristaux bleus qui remplissent la jauge de BB."]§§["BC", "Brave Crystals, the blue crystals that fill the BB gauge."]
@@ -454,38 +406,13 @@ title="Note ${Math.round(x.score * 100)} · stats ${Math.round(x.parts.stat * 10
 ["Type Frog", "Objet qui change le type d'une unité (sauf vers Rex)."]§§["Type Frog", "Item that changes a unit's type (except into Rex)."]
 ["Imps", "Bonus de stats permanents donnés en fusionnant des unités spéciales."]§§["Imps", "Permanent stat bonuses granted by fusing special units."]
 ["Mitigation", "Réduction des dégâts reçus par l'équipe."]§§["Mitigation", "Reduction of the damage the party takes."]
-<h2>Bienvenue sur Reborn Wiki</h2>§§<h2>Welcome to Reborn Wiki</h2>
-<p>Le wiki de Brave Frontier: Reborn : ${heroes.length} unités jouables, leurs compétences, le meilleur type et les meilleures sphères pour chacune, et des conseils pour les quêtes les plus dures.</p>§§<p>The Brave Frontier: Reborn wiki: ${heroes.length} playable units, their skills, the best type and spheres for each, and advice for the hardest quests.</p>
-<span>Fiches complètes, de la première forme à l'Omni.</span>§§<span>Full unit pages, from first form to Omni.</span>
-`${owned}/${heroes.length} unités possédées.` : "Importe ton compte pour voir ce qui te manque."§§`${owned}/${heroes.length} units owned.` : "Import your account to see what you are missing."
-<span>Compose une équipe, choisis types et sphères, vois les stats en combat.</span>§§<span>Build a party, pick types and spheres, see battle stats.</span>
-<span>Les unités classées de S à C.</span>§§<span>Units ranked from S to C.</span>
-<span>Les quêtes les plus dures et comment les préparer.</span>§§<span>The hardest quests and how to prepare for them.</span>
-<span>Où gagner Zel, Karma et XP le plus vite.</span>§§<span>Where to earn Zel, Karma and XP fastest.</span>
-<h3>Les mieux classées</h3>§§<h3>Top ranked</h3>
-<h3>Pour bien démarrer</h3>§§<h3>Getting started</h3>
-<li>Importe ta collection pour savoir ce que tu as et ce qu'il te manque.</li>§§<li>Import your collection to see what you have and what you are missing.</li>
-<li>Ouvre la fiche de tes meilleures unités : type conseillé, duo de sphères et éléments.</li>§§<li>Open the pages of your best units: recommended type, sphere pair and elements.</li>
-<li>Compose ton équipe dans le team builder et vérifie les rôles couverts.</li>§§<li>Build your party in the team builder and check the roles covered.</li>
-<li>Avant une quête difficile, regarde sa fiche dans Défis : éléments à amener et altérations à prévoir.</li>§§<li>Before a hard quest, check its card in Challenges: elements to bring and ailments to expect.</li>
-<h3>Lexique</h3>§§<h3>Glossary</h3>
-const KIND = { "all-stat": "Toutes stats", typed: "Spécialisée", signature: "Signature" };§§const KIND = { "all-stat": "All stats", typed: "Specialised", signature: "Signature" };
-`${D.spheres.length} sphères. Les sphères signature ne s'activent qu'avec l'unité prévue.`§§`${D.spheres.length} spheres. Signature spheres only work on their own unit.`
-<p class="lede">${D.spheres.length} sphères. Les sphères signature ne s'activent qu'avec l'unité prévue.</p>§§<p class="lede">${D.spheres.length} spheres. Signature spheres only work on their own unit.</p>
 placeholder="Rechercher une sphère ou un effet" aria-label="Rechercher une sphère"§§placeholder="Search a sphere or an effect" aria-label="Search a sphere"
 aria-label="Catégorie"><option value="">Toutes les catégories</option>§§aria-label="Category"><option value="">All categories</option>
-<th>Sphère</th><th>Catégorie</th><th>Effets</th>§§<th>Sphere</th><th>Category</th><th>Effects</th>
 `${list.length} sphère${list.length > 1 ? "s" : ""}`§§`${list.length} sphere${list.length > 1 ? "s" : ""}`
 `Soigne ${fmt(e.amount)} PV`§§`Heals ${fmt(e.amount)} HP`
 `Soigne ${(e.ailments || []).map((a) => AIL_FR[a] || a).join(", ")}`§§`Cures ${(e.ailments || []).map((a) => AIL_FR[a] || a).join(", ")}`
-`${D.items.length} objets du jeu, avec leur description d'origine.`§§`${D.items.length} items from the game, with their original description.`
-<p class="lede">${D.items.length} objets du jeu, avec leur description d'origine.</p>§§<p class="lede">${D.items.length} items from the game, with their original description.</p>
 placeholder="Rechercher un objet" aria-label="Rechercher un objet"§§placeholder="Search an item" aria-label="Search an item"
-<th>Objet</th><th>Description</th><th>Effet</th>§§<th>Item</th><th>Description</th><th>Effect</th>
 `${list.length} objet${list.length > 1 ? "s" : ""}`§§`${list.length} item${list.length > 1 ? "s" : ""}`
-<h2 class="section-title">Boutique de mérite</h2>§§<h2 class="section-title">Merit shop</h2>
-Les unités échangeables contre des points de mérite. Pour rappel : 1 point = 5 000 Zel ou 2 500 Karma.§§Units you can trade for merit points. Reminder: 1 point = 5,000 Zel or 2,500 Karma.
-<th>Unité</th><th>Rareté</th><th>Élément</th><th class="n">Points</th><th class="n">En Zel</th><th class="n">En Karma</th>§§<th>Unit</th><th>Rarity</th><th>Element</th><th class="n">Points</th><th class="n">In Zel</th><th class="n">In Karma</th>
 <h2 class="section-title">Où farmer</h2>§§<h2 class="section-title">Where to farm</h2>
 Les meilleures quêtes repérées dans les données du jeu et lors de tests réels. Les gains marqués « estimé » viennent du fichier du jeu, pas d'une mesure.§§The best quests found in the game data and in real test runs. Gains marked “estimated” come from the game file, not from a measurement.
 <th>Quête</th><th>Pour</th><th>Gains par tour</th><th>Limite</th>§§<th>Quest</th><th>For</th><th>Gains per run</th><th>Limit</th>
@@ -503,10 +430,6 @@ Les meilleures quêtes repérées dans les données du jeu et lors de tests rée
 <a href="#defis">Défis</a>§§<a href="#defis">Challenges</a>
 <a href="#spheres">Sphères</a>§§<a href="#spheres">Spheres</a>
 <a href="#objets">Objets</a>§§<a href="#objets">Items</a>
-<a href="#merite">Mérite</a>§§<a href="#merite">Merit</a>
-<strong>Unités</strong>§§<strong>Units</strong>
-<strong>Ma collection</strong>§§<strong>My collection</strong>
-<strong>Défis</strong>§§<strong>Challenges</strong>
 <h2 class="section-title">Unités</h2>§§<h2 class="section-title">Units</h2>
 <h2 class="section-title">Ma collection</h2>§§<h2 class="section-title">My collection</h2>
 <h2 class="section-title">Sphères</h2>§§<h2 class="section-title">Spheres</h2>
@@ -516,7 +439,6 @@ aria-label="Rechercher"§§aria-label="Search"
 <th class="n">PV</th><th class="n">ATQ</th><th class="n">DÉF</th>§§<th class="n">HP</th><th class="n">ATK</th><th class="n">DEF</th>
 <p class="note">Conseillé pour ${counts[t]} unité${counts[t] > 1 ? "s" : ""} du wiki.</p>§§<p class="note">Recommended for ${counts[t]} unit${counts[t] > 1 ? "s" : ""} in the wiki.</p>
 Sphère ${k + 1}${k === 1 ? " (emplacement à débloquer)" : ""}§§Sphere ${k + 1}${k === 1 ? " (slot to unlock)" : ""}
-${list.length} quête${list.length > 1 ? "s" : ""}${noCont ? ` · ${noCont} sans continue` : ""}§§${list.length} quest${list.length > 1 ? "s" : ""}${noCont ? ` · ${noCont} without continues` : ""}
 Importée le ${new Date(COLL.date).toLocaleString("fr-FR")}.§§Imported on ${new Date(COLL.date).toLocaleString("en-US")}.
 const LANG = "fr";§§const LANG = "en";
 placeholder="Rechercher une unité, une sphère, un objet, une quête…" aria-label="Recherche globale"§§placeholder="Search a unit, sphere, item or quest…" aria-label="Global search"
@@ -524,11 +446,9 @@ placeholder="Rechercher une unité, une sphère, un objet, une quête…" aria-l
 `Rang de chasseur ${x.rank} (Frontier Hunter)${x.rank > HUNTER_RANK_MAX ? `, pas encore atteignable (rang ${HUNTER_RANK_MAX} au plus pour l'instant)` : ""}`§§`Hunter rank ${x.rank} (Frontier Hunter)${x.rank > HUNTER_RANK_MAX ? `, not reachable yet (rank ${HUNTER_RANK_MAX} at most for now)` : ""}`
 `Récompense de ${missionName(x.m)} (Frontier Hunter)`§§`Reward from ${missionName(x.m)} (Frontier Hunter)`
 "Récompense du classement Frontier Hunter (seulement le n°1 d'un tableau MVP)"§§"Frontier Hunter ladder reward (only the #1 of an MVP board)"
-Pas de source dans les fichiers publics : elle se fabrique sans doute à la Forge à sphères, en ville.§§No source in the public files: it is most likely crafted at the Sphere Forge, in town.
 const SPHERE_KIND = { "all-stat": "Toutes stats", typed: "Spécialisée", signature: "Signature" };§§const SPHERE_KIND = { "all-stat": "All stats", typed: "Specialised", signature: "Signature" };
 const ITEM_KIND = { material: "Matériau", battle: "Objet de combat", buff: "Boost", cure: "Remède", heal: "Soin", revive: "Résurrection" };§§const ITEM_KIND = { material: "Material", battle: "Battle item", buff: "Buff", cure: "Cure", heal: "Heal", revive: "Revive" };
 sphères. Ouvre une sphère pour voir ses effets, où l'obtenir et les unités à qui elle convient. Les sphères signature ne s'activent qu'avec l'unité prévue.§§spheres. Open a sphere to see its effects, where to get it and which units it suits. Signature spheres only work on their own unit.
-Seulement celles avec une source connue§§Only those with a known source
 Aucune sphère ne correspond.§§No sphere matches.
 ← Toutes les sphères§§← All spheres
 Cette sphère n'existe pas dans les données du jeu.§§This sphere does not exist in the game data.
@@ -536,8 +456,6 @@ Cette sphère n'existe pas dans les données du jeu.§§This sphere does not exi
 <h3>Effets</h3>§§<h3>Effects</h3>
 Aucun effet.§§No effect.
 Sphère Status Boost : une unité ne peut pas en porter deux.§§Status Boost sphere: a unit cannot hold two of them.
-"Aucune source dans les fichiers publics du jeu."§§"No source in the game's public files."
-Les sphères qui ne sont pas des récompenses se fabriquent en général à la <strong>Forge à sphères</strong>, en ville, avec des matériaux trouvés en quête. Ses recettes ne sont visibles qu'en jeu.§§Spheres that are not rewards are usually crafted at the <strong>Sphere Forge</strong> in town, with materials found in quests. Its recipes are only visible in the game.
 <h3>Sphère signature de</h3>§§<h3>Signature sphere of</h3>
 <h3>Conseillée pour</h3>§§<h3>Recommended for</h3>
 objets du jeu. Ouvre un matériau pour voir les quêtes où il tombe le plus.§§items in the game. Open a material to see the quests where it drops most.
@@ -574,10 +492,6 @@ Hall des échanges : ${fmt(EXCH.units[f.id].pts)} points de mérite${EXCH.units[
 `<div class="meta">≈ ${fmt(p * 5000)} Zel ou ${fmt(p * 2500)} Karma</div>`§§`<div class="meta">≈ ${fmt(p * 5000)} Zel or ${fmt(p * 2500)} Karma</div>`
 `<div class="meta">${n} par rotation</div>`§§`<div class="meta">${n} per rotation</div>`
 [["spheres", "Sphères"], ["units", "Unités"], ["items", "Objets"]]§§[["spheres", "Spheres"], ["units", "Units"], ["items", "Items"]]
-<div class="src">${fmt(v.pts)} points de mérite</div>§§<div class="src">${fmt(v.pts)} merit points</div>
-<div class="src">${fmt(o.pts)} points de mérite</div>§§<div class="src">${fmt(o.pts)} merit points</div>
-<h2 class="section-title">Hall des échanges</h2>§§<h2 class="section-title">Exchange Hall</h2>
-Ce que l'on peut obtenir avec des points de mérite, relevé en jeu le ${esc(ex.seen || "?")}. Le stock se renouvelle à chaque rotation : vérifie en jeu avant de prévoir un achat. Pour rappel, 1 point = 5 000 Zel ou 2 500 Karma.§§What merit points can buy, read in the game on ${esc(ex.seen || "?")}. Stock refreshes with each rotation: check in the game before planning a purchase. Reminder: 1 point = 5,000 Zel or 2,500 Karma.
 Rien dans cette catégorie.§§Nothing in this category.
 Hall de guilde : ${fmt(GUILD().spheres[s.id].pts)} jetons de guilde§§Guild Hall: ${fmt(GUILD().spheres[s.id].pts)} guild tokens
 Hall de guilde : ${fmt(GUILD().units[f.id].pts)} jetons de guilde§§Guild Hall: ${fmt(GUILD().units[f.id].pts)} guild tokens
@@ -588,8 +502,6 @@ const cur = guild ? "jetons de guilde" : "points de mérite";§§const cur = gui
 [["merit", "Hall des échanges (mérite)"], ["guild", "Hall de guilde"]]§§[["merit", "Exchange Hall (merit)"], ["guild", "Guild Hall"]]
 <h2 class="section-title">Boutiques</h2>§§<h2 class="section-title">Shops</h2>
 <a href="#merite">Boutiques</a>§§<a href="#merite">Shops</a>
->Voir les unités</a><a href="#equipe">Composer une équipe</a>§§>Browse units</a><a href="#equipe">Build a party</a>
->Les mieux classées</h3>§§>Top ranked</h3>
 const diffLabel = (d) => (d < 0.35 ? ["Facile", "d-easy"] : d < 0.65 ? ["Moyen", "d-mid"] : ["Difficile", "d-hard"]);§§const diffLabel = (d) => (d < 0.35 ? ["Easy", "d-easy"] : d < 0.65 ? ["Medium", "d-mid"] : ["Hard", "d-hard"]);
 title="Difficulté d'obtention"§§title="How hard it is to get"
 >Effets</summary>§§>Effects</summary>
@@ -617,20 +529,14 @@ aria-label="Difficulté d'obtention"><option value="">Toutes les difficultés</o
 `<p class="small down">Tu n'as pas encore d'unité ${miss.map((r) => ROLE_FR[r].toLowerCase()).join(", ")} assez forte : regarde la tier list pour en viser une.</p>`§§`<p class="small down">You do not have a strong enough ${miss.map((r) => ROLE_FR[r].toLowerCase()).join(", ")} unit yet: check the tier list to find one.</p>`
 `<p class="small down">La compétence de leader demande ${p.need} éléments différents : l'équipe n'en a que ${p.els.size}.</p>`§§`<p class="small down">The Leader Skill needs ${p.need} different elements: the team only has ${p.els.size}.</p>`
 >Ouvrir dans le team builder</button>§§>Open in the team builder</button>
-<h3>Sphères et objets</h3><p>Ta collection vient de l'ancien script, qui ne lisait que les unités. Installe la version 2 et réimporte pour voir tes sphères, tes objets, la Forge et des équipes avec tes sphères.</p>§§<h3>Spheres and items</h3><p>Your collection comes from the old script, which only read units. Install version 2 and import again to see your spheres, items, the Forge and teams with your spheres.</p>
->Forge à sphères avec ton inventaire</h3>§§>Sphere Forge with your inventory</h3>
-Calculé avec tes objets et tes sphères. Le Karma et le niveau de ta Forge ne sont pas lus : vérifie-les en jeu. Une sphère équipée doit être retirée avant de servir de matériau.§§Calculated from your items and spheres. Your Karma and Forge level are not read: check them in the game. An equipped sphere must be removed before it can be used as a material.
 <h3>Forgeables maintenant (${§§<h3>Forgeable now (${
 `<p class="muted">Aucune recette n'a tous ses matériaux.</p>`§§`<p class="muted">No recipe has all its materials.</p>`
 <h3>Il manque un seul matériau (${§§<h3>One material missing (${
 >Mes sphères (${§§>My spheres (${
-` équipée${x.on > 1 ? "s" : ""}§§` equipped
 `<p class="muted">Aucune sphère.</p>`§§`<p class="muted">No spheres.</p>`
 >Objets de combat (${§§>Battle items (${
 `<p class="muted">Aucun objet de combat.</p>`§§`<p class="muted">No battle items.</p>`
 <strong>Matériaux (${§§<strong>Materials (${
-<span>sphères, dont ${fg.now.length} à forger maintenant</span>§§<span>spheres, ${fg.now.length} forgeable now</span>
-<h3>Équipes proposées avec tes unités</h3>§§<h3>Teams suggested from your units</h3>
 Le wiki choisit un leader parmi tes unités, complète avec les plus fortes en couvrant soins, défense, BB, boosts et altérations${inv ? ", puis répartit tes sphères" : ""}. Ta meilleure forme et ton vrai type sont pris en compte.§§The wiki picks a leader among your units, fills the team with the strongest ones while covering healing, defence, BB, buffs and status ailments${inv ? ", then shares out your spheres" : ""}. Your best form and real type are taken into account.
 >Pour quel combat ?</label>§§>For which battle?</label>
 <strong>Avec mes unités :</strong>§§<strong>With my units:</strong>

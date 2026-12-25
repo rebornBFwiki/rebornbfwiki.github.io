@@ -3,7 +3,7 @@
 #   et "Brave Frontier © Alim/gumi", images uniquement depuis les packs officiels, hébergées ici.
 # Écrit : data/units.json, spheres.json, items.json, banners.json, community.json (tier list et utilisation),
 #         complète data/sources.json (drops des objets) et data/forge.json (matériaux, Karma, niveau),
-#         data/images.json (vignettes), assets/item + assets/unit (icônes), assets/art (pose des unités).
+#         assets/item + assets/unit (icônes). Vignettes et animations : build/media.js.
 # Les fichiers de l'API et les packs sont gardés en cache dans %TEMP%\rebornwiki-api : un fichier n'est
 # téléchargé que si son nom (son hash) change, comme le demandent les règles.
 # Usage : powershell -ExecutionPolicy Bypass -File build\api.ps1
@@ -147,64 +147,4 @@ foreach ($pk in 'item-icons', 'sphere-icons') {
 }
 "icônes : $n"
 
-# Vignettes des unités (data/images.json, en data URI comme avant).
-$thumbs = Open-Pack 'unit-thumbnails'
-$images = [ordered]@{}
-foreach ($x in $art['units']) {
-  $e = $thumbs[$x['thumbnail']['path']]; if (-not $e) { continue }
-  $mime = if ($x['thumbnail']['path'] -like '*.webp') { 'image/webp' } else { 'image/png' }
-  $images[$x['form']] = "data:$mime;base64," + [Convert]::ToBase64String((Read-Entry $e))
-}
-Write-Json 'images.json' $images
-"vignettes : " + $images.Count
-
-# Pose des unités jouables : première image de l'animation d'attente du sprite de combat, rognée.
-Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
-using System; using System.Drawing; using System.Drawing.Imaging; using System.Runtime.InteropServices;
-public static class SpriteCut {
-  public static Bitmap Frame(Bitmap sheet, int x, int y, int w, int h) {
-    var f = new Bitmap(w, h, PixelFormat.Format32bppArgb);
-    using (var g = Graphics.FromImage(f)) g.DrawImage(sheet, new Rectangle(0, 0, w, h), new Rectangle(x, y, w, h), GraphicsUnit.Pixel);
-    var d = f.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-    var px = new byte[d.Stride * h]; Marshal.Copy(d.Scan0, px, 0, px.Length); f.UnlockBits(d);
-    int x0 = w, y0 = h, x1 = -1, y1 = -1;
-    for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) if (px[j * d.Stride + i * 4 + 3] > 8) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; }
-    if (x1 < 0) return f;
-    var r = new Rectangle(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
-    var t = f.Clone(r, PixelFormat.Format32bppArgb); f.Dispose(); return t;
-  }
-  public static Bitmap Fit(Bitmap b, int max) {
-    double s = Math.Min(1.0, (double)max / Math.Max(b.Width, b.Height));
-    if (s >= 1.0) return b;
-    int w = Math.Max(1, (int)Math.Round(b.Width * s)), h = Math.Max(1, (int)Math.Round(b.Height * s));
-    var o = new Bitmap(w, h, PixelFormat.Format32bppArgb);
-    using (var g = Graphics.FromImage(o)) { g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality; g.DrawImage(b, 0, 0, w, h); }
-    b.Dispose(); return o;
-  }
-}
-'@
-$sprites = Open-Pack 'unit-sprites'
-$artOf = @{}; foreach ($x in $art['units']) { if ($x['sprite']) { $artOf[$x['form']] = $x['sprite'] } }
-if (Test-Path "$root\assets\art") { Remove-Item -Recurse -Force "$root\assets\art" }
-New-Item -ItemType Directory -Force "$root\assets\art" | Out-Null
-$ok = 0; $ko = @()
-foreach ($u in $units) {
-  $forms = @($u['forms'])
-  if (-not ($forms | Where-Object { $_['leaderSkill'] })) { continue }
-  $best = $forms[$forms.Count - 1]
-  if ("$($u['name']) $($best['name'])" -match 'placeholder') { continue }
-  $sp = $artOf[$best['id']]
-  if (-not $sp -or -not $sprites[$sp['path']] -or -not $sprites[$sp['json']]) { $ko += $best['id']; continue }
-  $meta = $ser.DeserializeObject([Text.Encoding]::UTF8.GetString((Read-Entry $sprites[$sp['json']])))
-  $first = $null
-  foreach ($k in $meta['frames'].Keys) { if ($k -match ' idle 0$') { $first = $meta['frames'][$k]['frame']; break } }
-  if (-not $first) { $first = @{ x = 0; y = 0; w = $sp['frameWidth']; h = $sp['frameHeight'] } }
-  $ms = New-Object IO.MemoryStream (, (Read-Entry $sprites[$sp['path']]))
-  $sheet = New-Object System.Drawing.Bitmap $ms
-  try {
-    $img = [SpriteCut]::Fit([SpriteCut]::Frame($sheet, $first['x'], $first['y'], $first['w'], $first['h']), 320)
-    $img.Save("$root\assets\art\$($best['id']).png", [System.Drawing.Imaging.ImageFormat]::Png); $img.Dispose(); $ok++
-  } finally { $sheet.Dispose(); $ms.Dispose() }
-}
-"poses : $ok, sans sprite : " + $ko.Count
-if ($ko.Count) { "  " + ($ko -join ', ') }
+# Vignettes, poses et animations : node build/media.js (à partir des packs téléchargés ici).

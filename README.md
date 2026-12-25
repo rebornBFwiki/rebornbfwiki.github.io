@@ -12,6 +12,8 @@ Le script [`tools/bfr-collection.user.js`](tools/bfr-collection.user.js) s'insta
 
 - `src/wiki.html` : la source unique du site.
 - `build/api.ps1` : télécharge la [Data API officielle](https://rebornbf.com/product/data) (unités, sphères, objets, bannières, drops, recettes de forge, tier list votée et utilisation des unités) et les packs d'images officiels (vignettes, icônes, sprites de combat d'où viennent les poses des unités). Les fichiers sont gardés en cache et ne sont retéléchargés que si leur nom change.
+- `build/content.js` : récupère le contenu public du jeu (monde, noms français, guide) et le calendrier officiel (`data/events.json`).
+- `build/media.js` : fabrique les vignettes (`assets/thumb`), les poses (`assets/art`) et les animations d'attente et d'attaque (`assets/idle`, `assets/atk`) à partir des packs officiels ; demande `npm i --no-save sharp`.
 - `build/build.ps1` : génère `index.html` (français) et `en/index.html` (anglais, d'après `build/en-*.tsv`).
 - `build/world-merge.js` : depuis la Release 9, le jeu publie son monde en un index et un fichier par zone (`world-index.*.json`, `world-area-*.json`, listés dans le manifeste de contenu de ses scripts). Ce script les recompose en `world.merged.json` (variantes d'ennemis fusionnées) pour les scripts ci-dessous.
 - `build/challenges.ps1` : recalcule `data/challenges.json` et `data/challenges-en.json` à partir du fichier `world` public du jeu.
@@ -20,6 +22,7 @@ Le script [`tools/bfr-collection.user.js`](tools/bfr-collection.user.js) s'insta
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build\api.ps1
+node build\media.js
 powershell -ExecutionPolicy Bypass -File build\build.ps1
 ```
 
