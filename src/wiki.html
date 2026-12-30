@@ -281,6 +281,7 @@ details[open] > *:not(summary) { animation: fade .3s; }
 .tier .units a .sigil { width: 60px; height: 60px; transition: transform .25s var(--ease), box-shadow .25s; } .tier .units a:hover { color: var(--fg); } .tier .units a:hover .sigil { transform: translateY(-4px) scale(1.06); box-shadow: 0 0 0 3px var(--el); }
 .tier .units a.owned::after { content: "✓"; position: absolute; top: -5px; right: 6px; background: var(--good); color: #0d2116; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
 .t-S { background: #ffd56b; } .t-A { background: #f39a5b; } .t-B { background: #7fb8f2; } .t-C { background: #a59bbb; } .t-D { background: #7a7090; }
+.rtl .t { font-size: 28px; } .rtl .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); min-width: 0; } .rtl h4 { margin: 0; padding: 12px 14px 0; font: 700 14px/1.3 var(--body); color: var(--mute); } .rtl .units { padding-top: 10px; }
 .tierbadge { font-family: var(--display); font-size: 15px; line-height: 1.5; color: var(--ink); padding: 0 9px; border-radius: 7px; display: inline-block; }
 .tier.rate .t { font-size: 24px; background: var(--tint); color: var(--fg); padding: 8px; text-align: center; align-content: center; gap: 2px; } .tier.rate .t small { font: 500 13px/1.25 var(--body); color: var(--mute); } .tier.rate { grid-template-columns: 170px 1fr; }
 .bigstat { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; } .bigstat div:not(.bar) { padding: 16px 18px; background: var(--panel); border-radius: var(--radius); }
@@ -315,7 +316,7 @@ header.top { view-transition-name: top; }
   main { padding-top: 20px; } nav.tabs, .brand span, .brand h1, .search kbd { display: none; } .topbar { gap: 12px; padding-block: 10px; } .search { margin: 0; flex: 1; }
   .grid, .boot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ucard-body { padding: 10px 11px 12px; } .rail { grid-auto-columns: 150px; }
   .gqrun li { grid-template-columns: 1fr; gap: 2px; } .box, .challenge, .mode, .gq { padding: 16px; } .hero { grid-template-columns: 1fr; }
-  .tier { grid-template-columns: 48px 1fr; } .tier .t { font-size: 28px; } .tier .units { padding: 10px; gap: 10px 4px; } .tier .units a { width: 70px; } .tier .units a .sigil { width: 52px; height: 52px; }
+  .tier { grid-template-columns: 48px 1fr; } .tier .t, .rtl .t { font-size: 24px; } .tier .units { padding: 10px; gap: 10px 4px; } .tier .units a { width: 70px; } .tier .units a .sigil { width: 52px; height: 52px; }
   .tier.rate { grid-template-columns: 1fr; } .tier.rate .t { grid-auto-flow: column; justify-content: start; gap: 12px; padding: 10px 14px; text-align: left; }
   .dock { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); background: #181223; border-top: 1px solid var(--line); view-transition-name: dock; }
   .dock > a, .dock > button { display: grid; justify-items: center; gap: 3px; padding: 7px 2px; border: 0; background: none; text-decoration: none; color: var(--mute); font-size: 12px; font-weight: 600; border-radius: 12px; }
@@ -445,6 +446,7 @@ const commOf = (id) => {
   const t = COMM && COMM.tiers.get(id);
   return { t: t && t.votes >= 15 ? { ...t, tier: COMM_TIERS.find(([, m]) => t.average >= m)[0] } : null, votes: t ? t.votes : 0, battles: COMM ? COMM.battles[id] || 0 : 0 };
 };
+let RTL = null; // tier lists de la communauté (Discord du jeu)
 let GQ = []; // Grandes Quêtes : trajets vers les 100 %
 let EXCH = null; // Hall des échanges (points de mérite), relevé en jeu
 // Rang de chasseur atteignable aujourd'hui, à revoir à chaque saison du Frontier Hunter : +10 par saison manquée,
@@ -833,11 +835,12 @@ function sphereAdvice(u, f, roles, n = 3, mode = "best") {
 async function load() {
   const get = (n) => fetch(`__DATA__${n}.json`).then((r) => { if (!r.ok) throw new Error(n); return r.json(); });
   const [units, guide, items, spheres, banners, challenges] = await Promise.all(["units", "guide", "items", "spheres", "banners", "challenges"].map(get));
-  const extra = await Promise.all([get("sources").catch(() => null), LANG === "fr" ? get("i18n-fr").catch(() => null) : null, get("forge").catch(() => null), get("exchange").catch(() => null), get("community").catch(() => null), get("anim").catch(() => null), get("news").catch(() => null), get("events").catch(() => null), get("grandquests").catch(() => null)]);
+  const extra = await Promise.all([get("sources").catch(() => null), LANG === "fr" ? get("i18n-fr").catch(() => null) : null, get("forge").catch(() => null), get("exchange").catch(() => null), get("community").catch(() => null), get("anim").catch(() => null), get("news").catch(() => null), get("events").catch(() => null), get("grandquests").catch(() => null), get("tierlists").catch(() => null)]);
   if (extra[5]) ANIM = extra[5];
   if (extra[6]) NEWS = { ...extra[6], units: new Set(extra[6].units) };
   if (extra[7]) EVENTS = { fixed: [], ...extra[7] };
   if (extra[8]) GQ = extra[8];
+  if (extra[9]) RTL = extra[9];
   if (extra[0]) SRC = extra[0];
   if (extra[2]) FORGE = extra[2];
   if (extra[3]) EXCH = extra[3];
@@ -2581,11 +2584,49 @@ function computeTiers() {
 }
 const tierOf = (id) => { const t = computeTiers().byId.get(id); return t ? t.tier : null; };
 state.tierRole = ""; state.tierEl = [];
+// Six tier lists publiées sur le Discord du jeu (data/tierlists.json) : unités et leaders, en 6★, 7★ et Omni.
+state.relKind = "units"; state.relForm = "omni"; state.relCol = "";
+const relBtn = (on) => (RTL ? `<button type="button" data-src="r10" aria-pressed="${on}">${L(`Communauté, Release ${RTL.release}`, `Community, Release ${RTL.release}`)}</button>` : "");
+const REL_COL = {
+  heal: ["Soins et protection", "Healers and mitigators"], gen: ["Remplissage des BB", "BB generation"], buff: ["Boosts d'équipe", "Buffers"], status: ["Affaiblissements et statuts", "Debuffs and status"],
+  damage: ["Dégâts", "Damage dealers"], hybrid: ["Hybrides, plusieurs rôles", "Hybrid and multi-role"], farm: ["Farm", "Farming"],
+  rainbow: ["Arc-en-ciel et plusieurs éléments", "Rainbow and multi-element"], mono: ["Un seul élément", "Mono element"], stat: ["Boost de statistiques", "Stat boost"], lgen: ["Gain de BC et de BB", "BC and BB generation"], ldamage: ["Dégâts", "Damage"], ldef: ["Défense", "Defensive"],
+};
+function renderReleaseTiers() {
+  const list = RTL.lists[`${state.relKind}-${state.relForm}`];
+  if (!list.cols.includes(state.relCol)) state.relCol = "";
+  const kinds = [["units", L("Unités", "Units")], ["leaders", L("Compétences de leader", "Leader skills")]], forms = [["omni", "Omni"], ["7", "7★"], ["6", "6★"]];
+  const pick = (attr, opts, cur) => opts.map(([v, t]) => `<button type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${t}</button>`).join("");
+  main.innerHTML = `<h2 class="section-title">Tier list</h2>
+    <div class="forms" role="group" aria-label="${L("Classement", "Ranking")}" style="margin:0 0 10px"><button type="button" data-src="wiki" aria-pressed="false">${L("Calculée par le wiki", "Calculated by the wiki")}</button>${COMM ? `<button type="button" data-src="joueurs" aria-pressed="false">${L("Votée par les joueurs", "Voted by players")}</button>` : ""}${relBtn(true)}</div>
+    <p class="lede">${L(`Tier lists de la Release ${RTL.release} partagées par la communauté sur le Discord du jeu. C'est l'avis de leur auteur, pas un classement officiel. T1 regroupe les meilleurs choix.`, `Release ${RTL.release} tier lists shared by the community on the game's Discord. They are their author's opinion, not an official ranking. T1 holds the best picks.`)}</p>
+    <div class="toolbar"><div class="forms" role="group" aria-label="${L("Type de liste", "List type")}">${pick("kind", kinds, state.relKind)}</div><div class="forms" role="group" aria-label="${L("Rareté", "Rarity")}">${pick("form", forms, state.relForm)}</div></div>
+    <div class="toolbar"><select id="tr" aria-label="${L("Rôle", "Role")}"><option value="">${L("Tous les rôles", "All roles")}</option>${list.cols.map((c) => `<option value="${c}">${L(...REL_COL[c])}</option>`).join("")}</select>${elChips(state.tierEl, "tier")}</div>
+    <div id="tl"></div>
+    <p class="note">${L("Une ✓ verte signale une unité de ta collection, quelle que soit sa forme. Une unité peut apparaître dans plusieurs rôles.", "A green ✓ marks a unit in your collection, whatever its form. A unit can appear under several roles.")}</p>`;
+  document.getElementById("tr").value = state.relCol;
+  for (const [attr, key] of [["src", "tierSrc"], ["kind", "relKind"], ["form", "relForm"]]) main.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+    state[key] = b.dataset[attr]; renderTierlist();
+    const again = main.querySelector(`[data-${attr}="${state[key]}"]`); if (again) again.focus({ preventScroll: true });
+  }));
+  const draw = () => {
+    const link = (u) => { const f = u.forms.find((x) => String(x.rarity) === state.relForm) || u.best; return `<a href="#u-${esc(u.id)}" class="${ownedCount(u.id) ? "owned" : ""}">${sigil(f.name, u.element, false, f.id)}<span>${esc(f.name)}</span></a>`; };
+    const html = list.tiers.map((t, i) => {
+      const cols = list.cols.filter((c) => !state.relCol || c === state.relCol).map((c) => [c, (t[c] || []).map((id) => D.byId.get(id)).filter((u) => u && (!state.tierEl.length || state.tierEl.includes(u.element)))]).filter(([, us]) => us.length);
+      return cols.length ? `<div class="tier rtl"><div class="t t-${"SABC"[i]}">T${i + 1}</div><div class="lanes">${cols.map(([c, us]) => `<div><h4>${L(...REL_COL[c])}</h4><div class="units">${us.map(link).join("")}</div></div>`).join("")}</div></div>` : "";
+    }).join("");
+    document.getElementById("tl").innerHTML = html || `<p class="muted">${L("Aucune unité.", "No units.")}</p>`;
+  };
+  document.getElementById("tr").addEventListener("change", (e) => { state.relCol = e.target.value; draw(); });
+  bindChips("tier", state.tierEl, draw);
+  draw();
+}
 function renderTierlist() {
+  if (state.tierSrc === "r10" && RTL) return renderReleaseTiers();
   const T = computeTiers();
   const voted = state.tierSrc === "joueurs" && COMM;
   main.innerHTML = `<h2 class="section-title">Tier list</h2>
-    <div class="forms" role="group" aria-label="Classement" style="margin:0 0 10px"><button type="button" data-src="wiki" aria-pressed="${!voted}">Calculée par le wiki</button>${COMM ? `<button type="button" data-src="joueurs" aria-pressed="${!!voted}">Votée par les joueurs</button>` : ""}</div>
+    <div class="forms" role="group" aria-label="Classement" style="margin:0 0 10px"><button type="button" data-src="wiki" aria-pressed="${!voted}">Calculée par le wiki</button>${COMM ? `<button type="button" data-src="joueurs" aria-pressed="${!!voted}">Votée par les joueurs</button>` : ""}${relBtn(false)}</div>
     <p class="lede">${voted ? `Tier list votée par les joueurs sur <a href="https://rebornbf.com/community/tier-list" target="_blank" rel="noopener">le site du jeu</a> (notes de 1 à 5, classée à partir de 15 votes), données du ${new Date(COMM.date).toLocaleDateString("fr-FR")}. Les votes portent sur l'unité, pas sur une forme précise.` : `Classement calculé par le wiki pour les ${T.rows.length} unités jouables, à leur meilleure forme.`}</p>
     <div class="toolbar"><select id="tr" aria-label="Rôle"><option value="">Tous les rôles</option>${Object.entries(ROLE_FR).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>${elChips(state.tierEl, "tier")}</div>
     <div id="tl"></div>
