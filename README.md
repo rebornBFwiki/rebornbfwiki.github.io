@@ -18,6 +18,7 @@ Le script [`tools/bfr-collection.user.js`](tools/bfr-collection.user.js) s'insta
 - `build/world-merge.js` : depuis la Release 9, le jeu publie son monde en un index et un fichier par zone (`world-index.*.json`, `world-area-*.json`, listés dans le manifeste de contenu de ses scripts). Ce script les recompose en `world.merged.json` (variantes d'ennemis fusionnées) pour les scripts ci-dessous.
 - `build/challenges.ps1` : recalcule `data/challenges.json` et `data/challenges-en.json` à partir du fichier `world` public du jeu.
 - `build/fights.ps1` : extrait le comportement des boss des défis (IA, compétences, passifs) dans `data/fights.json`, d'où le wiki tire le déroulé et le plan de bataille de chaque combat.
+- `data/grandquests.json` : soluces des Grandes Quêtes dans les deux langues (`[français, anglais]`), à modifier à la main ; `ok` liste les conditions validées par chaque passage, dans l'ordre de `reqs`.
 - `data/` : données du jeu (Data API, plus le guide, les noms français et le monde des quêtes, qui ne sont pas encore dans l'API). Les images de `assets/` viennent uniquement des packs officiels.
 
 ```powershell

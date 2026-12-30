@@ -269,6 +269,16 @@ details[open] > *:not(summary) { animation: fade .3s; }
 .wavehead { margin: 18px 0 4px; font-size: 17px; color: var(--gold-hi); }
 .proposal { display: grid; gap: 4px; } .proposal .btn { justify-self: start; margin-top: 10px; } .pmem { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); min-width: 0; }
 
+/* Grandes Quêtes */
+.gq { padding: 18px 20px; } .gq + .gq { margin-top: 14px; }
+.gq .top { display: flex; gap: 14px; align-items: center; } .gq .top h3 { font-size: 21px; margin: 0; } .gq .top > div { min-width: 0; }
+.gq .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 12px 0; font-size: 15px; color: var(--mute); } .gq .facts b { color: var(--fg); font-weight: 600; }
+.gqrun { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--panel-2); }
+.gqrun h4 { display: flex; justify-content: space-between; gap: 10px; font-size: 17px; margin: 0 0 6px; } .gqrun h4 span { color: var(--good); font-variant-numeric: tabular-nums; }
+.gqrun ol { list-style: none; margin: 0; padding: 0; } .gqrun li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.gqrun li > b { font-size: 14px; color: var(--gold-hi); white-space: nowrap; } .gqrun .way { line-height: 1.6; } .gqrun .way i { font-style: normal; color: var(--mute); margin: 0 6px; } .gqrun .chest { white-space: nowrap; color: var(--gold-hi); font-size: 14px; font-weight: 600; }
+.gqreq { width: 100%; border-collapse: collapse; margin-top: 8px; } .gqreq td { padding: 6px 0; border-bottom: 1px solid var(--line); } .gqreq td:nth-child(2), .gqreq td:nth-child(3) { text-align: right; white-space: nowrap; padding-left: 14px; font-variant-numeric: tabular-nums; }
+
 /* Tier list, invocations, collection */
 .tier { display: grid; grid-template-columns: 74px 1fr; border-radius: var(--radius); overflow: hidden; background: var(--panel); } .tier + .tier { margin-top: 10px; }
 .tier .t { display: grid; place-items: center; font-family: var(--display); font-size: 36px; color: var(--ink); }
@@ -310,7 +320,7 @@ header.top { view-transition-name: top; }
   body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } html { scroll-padding-top: 80px; }
   main { padding-top: 20px; } nav.tabs, .brand span, .brand h1, .search kbd { display: none; } .topbar { gap: 12px; padding-block: 10px; } .search { margin: 0; flex: 1; }
   .grid, .boot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ucard-body { padding: 10px 11px 12px; } .rail { grid-auto-columns: 150px; }
-  .box, .challenge, .mode { padding: 16px; } .hero { grid-template-columns: 1fr; }
+  .gqrun li { grid-template-columns: 1fr; gap: 2px; } .box, .challenge, .mode, .gq { padding: 16px; } .hero { grid-template-columns: 1fr; }
   .tier { grid-template-columns: 48px 1fr; } .tier .t { font-size: 28px; } .tier .units { padding: 10px; gap: 10px 4px; } .tier .units a { width: 70px; } .tier .units a .sigil { width: 52px; height: 52px; }
   .tier.rate { grid-template-columns: 1fr; } .tier.rate .t { grid-auto-flow: column; justify-content: start; gap: 12px; padding: 10px 14px; text-align: left; }
   .dock { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); background: #181223; border-top: 1px solid var(--line); view-transition-name: dock; }
@@ -349,6 +359,7 @@ header.top { view-transition-name: top; }
       <a href="#spheres">Sphères</a>
       <a href="#objets">Objets</a>
       <a href="#modes">Modes</a>
+      <a href="#grandquests">Grandes Quêtes</a>
       <a href="#types">Types</a>
       <a href="#merite">Boutiques</a>
       <a href="#farm">Farm</a>
@@ -361,7 +372,7 @@ header.top { view-transition-name: top; }
   <div class="boot" role="status" aria-label="Chargement des données du jeu…"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </main>
 
-<div class="sheet" id="sheet"><a href="#invocations">Invocations</a><a href="#tierlist">Tier list</a><a href="#defis">Défis</a><a href="#modes">Modes</a><a href="#spheres">Sphères</a><a href="#objets">Objets</a><a href="#types">Types</a><a href="#merite">Boutiques</a><a href="#farm">Farm</a></div>
+<div class="sheet" id="sheet"><a href="#invocations">Invocations</a><a href="#tierlist">Tier list</a><a href="#defis">Défis</a><a href="#modes">Modes</a><a href="#grandquests">Grandes Quêtes</a><a href="#spheres">Sphères</a><a href="#objets">Objets</a><a href="#types">Types</a><a href="#merite">Boutiques</a><a href="#farm">Farm</a></div>
 <nav class="dock" id="dock" aria-label="Navigation rapide">
   <a href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
   <a href="#unites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 3-3M7 13l4 4M9.500 14.500 19 5V4h-1L8.500 13.500M4 20l1-1"/></svg><span>Unités</span></a>
@@ -442,6 +453,7 @@ const commOf = (id) => {
   const t = COMM && COMM.tiers.get(id);
   return { t: t && t.votes >= 15 ? { ...t, tier: COMM_TIERS.find(([, m]) => t.average >= m)[0] } : null, votes: t ? t.votes : 0, battles: COMM ? COMM.battles[id] || 0 : 0 };
 };
+let GQ = []; // Grandes Quêtes : trajets vers les 100 %
 let EXCH = null; // Hall des échanges (points de mérite), relevé en jeu
 // Rang de chasseur atteignable aujourd'hui, à revoir à chaque saison du Frontier Hunter : +10 par saison manquée,
 // +20 au plus pour la saison 7 (10 % du haut) et +4 offerts une fois. Plafond du jeu : 60.
@@ -829,10 +841,11 @@ function sphereAdvice(u, f, roles, n = 3, mode = "best") {
 async function load() {
   const get = (n) => fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(n); return r.json(); });
   const [units, guide, items, spheres, banners, challenges] = await Promise.all(["units", "guide", "items", "spheres", "banners", "challenges"].map(get));
-  const extra = await Promise.all([get("sources").catch(() => null), LANG === "fr" ? get("i18n-fr").catch(() => null) : null, get("forge").catch(() => null), get("exchange").catch(() => null), get("community").catch(() => null), get("anim").catch(() => null), get("news").catch(() => null), get("events").catch(() => null)]);
+  const extra = await Promise.all([get("sources").catch(() => null), LANG === "fr" ? get("i18n-fr").catch(() => null) : null, get("forge").catch(() => null), get("exchange").catch(() => null), get("community").catch(() => null), get("anim").catch(() => null), get("news").catch(() => null), get("events").catch(() => null), get("grandquests").catch(() => null)]);
   if (extra[5]) ANIM = extra[5];
   if (extra[6]) NEWS = { ...extra[6], units: new Set(extra[6].units) };
   if (extra[7]) EVENTS = { fixed: [], ...extra[7] };
+  if (extra[8]) GQ = extra[8];
   if (extra[0]) SRC = extra[0];
   if (extra[2]) FORGE = extra[2];
   if (extra[3]) EXCH = extra[3];
@@ -885,16 +898,16 @@ function go() {
 }
 function route() {
   const h = (location.hash || "#accueil").slice(1); here = "#" + h;
-  const view = h.startsWith("u-") ? "unites" : h.startsWith("s-") ? "spheres" : h.startsWith("i-") ? "objets" : h.startsWith("m-") ? "modes" : h;
+  const view = h.startsWith("u-") ? "unites" : h.startsWith("s-") ? "spheres" : h.startsWith("i-") ? "objets" : h.startsWith("m-") ? "modes" : h.startsWith("gq-") ? "grandquests" : h;
   document.querySelectorAll("#tabs a, #dock a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + view ? "page" : "false"));
   ink(); closeSearch();
   if (h.startsWith("u-")) return renderUnit(h.slice(2));
   setMood(null);
   if (h.startsWith("s-")) { renderSphere(h.slice(2)); return window.scrollTo(0, 0); }
   if (h.startsWith("i-")) { renderItem(h.slice(2)); return window.scrollTo(0, 0); }
-  ({ accueil: renderAccueil, collection: renderCollection, tierlist: renderTierlist, unites: renderUnits, invocations: renderInvocations, equipe: renderTeam, defis: renderDefis, modes: renderModes, types: renderTypes, spheres: renderSpheres, objets: renderItems, merite: renderMerit, farm: renderFarm }[view] || renderAccueil)();
+  ({ accueil: renderAccueil, collection: renderCollection, tierlist: renderTierlist, unites: renderUnits, invocations: renderInvocations, equipe: renderTeam, defis: renderDefis, modes: renderModes, grandquests: renderGrandQuests, types: renderTypes, spheres: renderSpheres, objets: renderItems, merite: renderMerit, farm: renderFarm }[view] || renderAccueil)();
   window.scrollTo(0, 0);
-  if (h.startsWith("m-")) { const m = document.getElementById(h); if (m) m.scrollIntoView(); }
+  if (h.startsWith("m-") || h.startsWith("gq-")) { const m = document.getElementById(h); if (m) { const d = m.querySelector("details.gqd"); if (d) d.open = true; m.scrollIntoView(); } }
 }
 
 /* ---------- Ambiance, scène et transitions ---------- */
@@ -2084,12 +2097,66 @@ function renderModes() {
         ${list.length ? `<p class="small muted" style="margin:12px 0">${L(`${list.length} quêtes${noCont ? `, dont ${noCont} sans continue` : ""}. Les plus dures : `, `${list.length} quests${noCont ? `, ${noCont} without continues` : ""}. Hardest: `)}${list.slice(0, 3).map((c) => esc(c.name)).join(", ")}</p>
         <button type="button" class="btn" data-mode="${m.id}">${L("Voir ces quêtes", "See these quests")}</button>` : ""}
       </section>`; }).join("")}
-      <section class="panel mode"><h3>Grandes Quêtes</h3><p>Huit quêtes à plusieurs escouades, ouvertes dès la Release 9, réservées aux unités <strong>6★ maximum</strong>.</p><ul class="fx"><li>Elles donnent les cristaux 5★ → 6★ de Karl, Grahdens, Paris, Lugina et Seria (Saphir, Rubis, Améthyste, Topaze, Émeraude, plus un Communicator et une Sphere Frog). Un cristal utilisé ? Refais la quête à 100 % pour en regagner un.</li><li>« La longue journée de Lin » fait rejoindre Lin à ton équipe.</li><li>Limite automatique : une unité plus évoluée combat avec sa meilleure forme 6★, au niveau max. Tes unités Omni restent donc utiles.</li><li>Certaines demandent 2 à 4 escouades : prépare plusieurs équipes équilibrées plutôt qu'une seule très forte.</li></ul><p class="note">Ces quêtes passent par un système à part : leurs combats ne sont pas encore dans les défis du wiki.</p></section>
+      <section class="panel mode"><h3>Grandes Quêtes</h3><p>Huit quêtes à plusieurs escouades, ouvertes dès la Release 9, réservées aux unités <strong>6★ maximum</strong>.</p><ul class="fx"><li>Elles donnent les cristaux 5★ → 6★ de Karl, Grahdens, Paris, Lugina et Seria (Saphir, Rubis, Améthyste, Topaze, Émeraude, plus un Communicator et une Sphere Frog). Un cristal utilisé ? Refais la quête à 100 % pour en regagner un.</li><li>« La longue journée de Lin » fait rejoindre Lin à ton équipe.</li><li>Limite automatique : une unité plus évoluée combat avec sa meilleure forme 6★, au niveau max. Tes unités Omni restent donc utiles.</li><li>Certaines demandent 2 à 4 escouades : prépare plusieurs équipes équilibrées plutôt qu'une seule très forte.</li></ul><a class="btn" style="display:inline-block;margin-top:14px;text-decoration:none" href="#grandquests">Voir les soluces</a></section>
       <section class="panel mode"><h3>Arène des défis</h3><p>Du vrai PvP contre les escouades d'autres joueurs : chaque jour, une route de 10 adversaires de plus en plus forts (de 0,7× à 1,8× ta puissance), avec des coffres après le 3e, le 6e et le 10e.</p><ul class="fx"><li>Tes PV et tes jauges de BB restent d'un combat à l'autre, et une unité tombée reste au sol jusqu'à la réinitialisation du jour, sauf potion.</li><li>Règles : <strong>pas de sphères</strong>, BB à 75 % et SBB à 60 % de leurs dégâts, cristaux de soin réduits de moitié, altérations d'un seul tour, et une condition de combat au hasard par adversaire.</li><li>Score : 30 × Brave Bonus (de 0,33 à 2 selon la force de l'adversaire), ×2 pour un KO complet, encore ×2 au premier essai. Trois ligues (2★, 4★, 6★), les 10 % du haut montent chaque lundi.</li><li>Sans sphères, la survie compte plus : prends des soigneurs et des défenseurs solides par eux-mêmes, et garde des potions pour relever une unité clé.</li><li>La boutique (pièces d'or et d'argent) vend Sphere Frogs, Type Frogs, Legend Stones, deux sphères rares, des Summon Points et des potions.</li></ul></section>
       <section class="panel mode"><h3>Arène Vortex : Infernal Showdown</h3><p>Saison de PvP de 6 jours, puis décompte et récompenses. <strong>Unités Feu uniquement, 7★ maximum</strong> (les Omni combattent en 7★). 10 orbes par jour, rendus à 00:00 UTC.</p><ul class="fx"><li>Points de tournoi : de 10 à 200 par victoire, plus en battant quelqu'un mieux classé ; une défaite donne quand même 10 points et on n'en perd jamais.</li><li>Équilibrage : réduction des dégâts plafonnée à 20 %, soins plafonnés à 20 000, effets de BC −50 %, remplissage et boosts de BB −30 %, résistance au KO deux fois au plus.</li><li>Avec la réduction plafonnée, mise sur les PV, la DÉF et les dégâts : une équipe Feu qui frappe vite gagne avant de s'user.</li><li>Récompenses : neuf titres, classements du jour et de la saison (gemmes, tickets d'invocation, Duel Tokens), un badge de saison et la boutique permanente des Duel Tokens.</li></ul><p class="note">Une nouvelle saison, avec son propre thème, revient à chaque mise à jour.</p></section>
     </div>`;
   main.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => document.getElementById("m-" + b.dataset.goto).scrollIntoView({ behavior: CALM.matches ? "auto" : "smooth" })));
   main.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { state.defisMode = b.dataset.mode; location.hash = "#defis"; }));
+}
+
+/* ---------- Grandes Quêtes ---------- */
+const T2 = (x) => (x ? x[LANG === "fr" ? 0 : 1] : "");
+const gqReward = (g) => {
+  const r = g.reward;
+  if (r.item) { const i = D.itemById.get(r.item); return { name: iName(i), icon: i && i.icon, href: "#i-" + r.item }; }
+  if (r.sphere) { const s = D.sphereById.get(r.sphere); return { name: sName(s), icon: s && s.icon, href: "#s-" + r.sphere }; }
+  const u = D.byId.get(r.unit); return { name: u ? u.best.name : r.unit, unit: u, href: "#u-" + r.unit };
+};
+const gqIcon = (g, cls) => { const r = gqReward(g); return r.unit ? sigil(r.name, r.unit.element, false, r.unit.best.id) : iconImg(r.icon, cls, ""); };
+function gqHTML(g) {
+  const r = gqReward(g), sq = (n) => L("Escouade", "Squad") + " " + n;
+  const runs = (n) => L(`${n} passage${n > 1 ? "s" : ""}`, `${n} run${n > 1 ? "s" : ""}`);
+  const guests = Object.entries(g.guests).map(([n, x]) => g.squads > 1 ? `${T2(x)} (${sq(n).toLowerCase()})` : T2(x)).join(", ");
+  const starts = [...new Set(g.start.map(T2))];
+  const start = starts.length === 1 ? starts[0] : g.start.map((x, i) => `${i + 1} : ${T2(x)}`).join(L(" ; ", "; ")).replace(/ : /g, L(" : ", ": "));
+  const when = (i) => g.runs.findIndex((x) => x.ok.includes(i)) + 1;
+  return `<section class="panel gq" id="gq-${g.id}" style="scroll-margin-top:130px">
+    <div class="top">${gqIcon(g, "icon lg")}<div><h3>${esc(T2(g.name))}</h3><div class="small muted">${g.squads} ${L("escouade", "squad")}${g.squads > 1 ? "s" : ""}, ${runs(g.runs.length)} ${L("pour 100 %", "to reach 100%")}</div></div></div>
+    <div class="facts">
+      <span>${L("À 100 % :", "At 100%:")} <a href="${r.href}">${esc(r.name)}</a></span>
+      <span>${L("Imposé :", "Required:")} <b>${esc(guests)}</b></span>
+      ${g.friend ? `<span>${L("Ami :", "Friend:")} <b>${esc(T2(g.friend))}</b></span>` : ""}
+      <span>${L("Départ :", "Start:")} <b>${esc(start)}</b></span>
+      <span>${L("Défaite :", "Defeat:")} <b>${esc(T2(g.loss))}</b></span>
+    </div>
+    <p>${esc(T2(g.tip))}</p>
+    <details class="gqd" style="margin-top:12px"><summary><strong>${L("Soluce pas à pas", "Step-by-step walkthrough")}</strong></summary>
+      ${g.runs.map((x, n) => `<div class="gqrun"><h4>${L("Passage", "Run")} ${n + 1}<span>+${x.gain}${L(" %", "%")}</span></h4>
+        ${x.note ? `<p class="small muted" style="margin:0 0 8px">${esc(T2(x.note))}</p>` : ""}
+        <ol>${x.steps.map((s) => `<li><b>${sq(s.p)}</b><span class="way">${s.to.map((t) => esc(T2(t)) + (t[2] ? ` <span class="chest">+ ${L("coffre", "chest")}</span>` : "")).join('<i aria-hidden="true">→</i>')}</span></li>`).join("")}</ol></div>`).join("")}
+    </details>
+    <details style="margin-top:10px"><summary><strong>${L("Conditions d'achèvement", "Completion requirements")}</strong></summary>
+      <table class="gqreq">${g.reqs.map((q, i) => `<tr><td>${esc(T2(q))}</td><td class="muted small">${L("passage", "run")} ${when(i)}</td><td>${q[2]}${L(" %", "%")}</td></tr>`).join("")}</table>
+    </details>
+  </section>`;
+}
+function renderGrandQuests() {
+  main.innerHTML = `
+    <h2 class="section-title">${L("Grandes Quêtes", "Grand Quests")}</h2>
+    <p class="lede">${L("Les trajets pour finir les huit Grandes Quêtes à 100 % en quelques passages. Suis les lignes de haut en bas : l'ordre des escouades compte.", "Routes to finish all eight Grand Quests at 100% in a few runs. Follow the lines from top to bottom: the order of the squads matters.")}</p>
+    <details class="guide" style="margin-bottom:16px"><summary><strong>${L("Règles à connaître", "Rules to know")}</strong></summary>
+      <ul class="fx" style="margin-top:8px">
+        <li>${L("Le pourcentage ne redescend jamais, mais une condition ne compte que si tu termines la quête. Une escouade battue ou un allié imposé K.O., et le passage est perdu.", "The percentage never goes down, but a requirement only counts if you clear the quest. If a squad is wiped or a required ally is knocked out, the run is lost.")}</li>
+        <li>${L("Fais les passages dans l'ordre : certains coffres n'apparaissent qu'après un passage réussi, et les fins d'une même quête s'excluent.", "Do the runs in order: some chests only appear after a cleared run, and the endings of a quest exclude each other.")}</li>
+        <li>${L("6★ maximum : une unité plus évoluée combat sous sa forme 6★. Un même exemplaire ne peut pas servir dans deux escouades.", "6★ maximum: a more evolved unit fights as its 6★ form. The same copy cannot be used in two squads.")}</li>
+        <li>${L("« + coffre » : ouvre le coffre de la case avant de repartir.", "\"+ chest\": open the chest on that square before moving on.")}</li>
+        <li>${L("Pour débuter : La longue journée de Lin ne demande qu'une escouade et un passage.", "Where to start: Lin's Long Day only needs one squad and one run.")}</li>
+      </ul></details>
+    <nav class="jump" style="margin-bottom:16px" aria-label="${L("Aller à une quête", "Jump to a quest")}">${GQ.map((g) => `<button type="button" data-goto="gq-${g.id}">${esc(T2(g.name))}</button>`).join("")}</nav>
+    ${GQ.map(gqHTML).join("") || `<div class="empty">${L("Les données n'ont pas pu être chargées.", "The data could not be loaded.")}</div>`}
+    <p class="note">${L("Trajets calculés à partir des données du jeu et vérifiés par simulation en supposant chaque combat gagné. Ils n'ont pas encore été joués en entier : si une étape ne se passe pas comme prévu, signale-la.", "Routes worked out from the game's data and checked by simulation, assuming every battle is won. They have not been fully played yet: if a step does not go as described, please report it.")}</p>`;
+  main.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.goto).scrollIntoView({ behavior: CALM.matches ? "auto" : "smooth" })));
 }
 
 /* ---------- À booster : ce qu'il reste à faire sur tes meilleures unités ---------- */
@@ -2802,6 +2869,7 @@ function buildSearch() {
   for (const s of uniqueSpheres()) out.push({ k: "Sphère", t: sName(s), extra: s.name, href: `#s-${s.id}`, img: iconImg(s.icon, "icon", "") });
   for (const i of D.items.filter(itemAvailable)) out.push({ k: "Objet", t: iName(i), extra: i.name, href: `#i-${i.id}`, img: iconImg(i.icon, "icon", "") });
   for (const c of D.challenges) out.push({ k: "Quête", t: c.name, extra: c.dungeon, href: "#defis", quest: c.name, img: coverThumb(c, "icon dthumb") });
+  for (const g of GQ) out.push({ k: L("Grande Quête", "Grand Quest"), t: T2(g.name), extra: g.name.join(" "), href: `#gq-${g.id}`, img: gqIcon(g, "icon") });
   for (const o of out) o.hay = (o.t + " " + o.extra).toLowerCase();
   return out;
 }
